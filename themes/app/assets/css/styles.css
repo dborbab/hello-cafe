@@ -1,0 +1,342 @@
+/* Estilos para a área privada do site - Versão Modernizada */
+
+body.private-area {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+body.private-area::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.03"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+    z-index: -1;
+}
+
+#private-navbar {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2em 2em;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+#private-navbar nav {
+    display: flex;
+    gap: 2em;
+}
+
+#private-navbar a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5em 1em;
+    border-radius: 25px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#private-navbar a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+#private-navbar a:hover::before {
+    transform: translateX(0);
+}
+
+#private-navbar a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+#user-greeting {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    gap: 12px;
+}
+
+#user-photo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+#user-photo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.content-private {
+    margin: 40px 20px;
+    padding-bottom: 100px;
+}
+
+footer.private-footer {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    padding: 1.5em;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+/* Estilização Moderna do Formulário */
+.private-area form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    max-width: 500px;
+    margin: 40px auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.private-area form:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.15),
+        0 12px 24px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Estilização dos Campos Modernizada */
+.private-area .form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.private-area .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95em;
+    letter-spacing: 0.3px;
+}
+
+.private-area .form-group input[type="text"],
+.private-area .form-group input[type="email"],
+.private-area .form-group input[type="password"],
+.private-area .form-group input[type="file"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.private-area .form-group input[type="text"]:focus,
+.private-area .form-group input[type="email"]:focus,
+.private-area .form-group input[type="password"]:focus,
+.private-area .form-group input[type="file"]:focus {
+    border-color: #667eea;
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 10px 25px rgba(102, 126, 234, 0.1),
+        0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.private-area button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.private-area button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.private-area button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+}
+
+.private-area button:hover::before {
+    opacity: 1;
+}
+
+.private-area button:active {
+    transform: translateY(-1px);
+}
+
+.private-area button span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsividade Aprimorada */
+@media (max-width: 768px) {
+    #private-navbar {
+        padding: 1em;
+        flex-direction: column;
+        gap: 1em;
+    }
+    
+    #private-navbar nav {
+        gap: 1em;
+    }
+    
+    .private-area form {
+        padding: 30px 20px;
+        margin: 20px 15px;
+        border-radius: 15px;
+    }
+    
+    .content-private {
+        margin: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .private-area form {
+        padding: 20px 15px;
+        margin: 15px 10px;
+    }
+    
+    .private-area .form-group input[type="text"],
+    .private-area .form-group input[type="email"],
+    .private-area .form-group input[type="password"],
+    .private-area .form-group input[type="file"] {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+    
+    .private-area button {
+        padding: 16px;
+        font-size: 14px;
+    }
+}
+
+/* Estilização Específica para o Campo de Foto Modernizada */
+.private-area .form-group input[type="file"] {
+    background: linear-gradient(135deg, #f8f9ff 0%, #e3e8ff 100%);
+    border: 2px dashed rgba(102, 126, 234, 0.3);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.private-area .form-group input[type="file"]:hover {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #e3e8ff 0%, #f8f9ff 100%);
+}
+
+/* Animações e efeitos extras */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.private-area form {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.private-area .form-group {
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.private-area .form-group:nth-child(1) { animation-delay: 0.1s; }
+.private-area .form-group:nth-child(2) { animation-delay: 0.2s; }
+.private-area .form-group:nth-child(3) { animation-delay: 0.3s; }
+.private-area .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+/* Efeito de loading no botão */
+.private-area button.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.private-area button.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
